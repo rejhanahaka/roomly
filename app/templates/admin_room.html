@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Manage {{ room.name }} - Roomly{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('admin.dashboard') }}">&larr; All rooms</a>
+<h1>Manage room {{ room.name }}</h1>
+
+<div class="panel">
+    <h2>Room details</h2>
+    <form method="post" action="{{ url_for('admin.edit_room', room_id=room.id) }}" class="form-row">
+        <input type="text" name="name" value="{{ room.name }}" required>
+        <input type="text" name="building" value="{{ room.building }}" required>
+        <select name="room_type">
+            {% for t in room_types %}
+            <option value="{{ t }}" {% if t == room.room_type %}selected{% endif %}>{{ t|replace('_', ' ') }}</option>
+            {% endfor %}
+        </select>
+        <input type="number" name="capacity" value="{{ room.capacity }}" min="1" required>
+        <button type="submit" class="btn btn-inline">Save</button>
+    </form>
+    <form method="post" action="{{ url_for('admin.remove_room', room_id=room.id) }}"
+          onsubmit="return confirm('Delete this room and its lectures?');">
+        <button type="submit" class="btn btn-inline btn-danger">Delete room</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h2>Add a lecture</h2>
+    <form method="post" action="{{ url_for('admin.add_lecture', room_id=room.id) }}" class="form-row">
+        <input type="text" name="title" placeholder="Course name" required>
+        <select name="day">
+            {% for number, name in days.items() %}
+            <option value="{{ number }}">{{ name }}</option>
+            {% endfor %}
+        </select>
+        <input type="time" name="start_time" required>
+        <input type="time" name="end_time" required>
+        <button type="submit" class="btn btn-inline">Add lecture</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h2>Weekly timetable</h2>
+    <table class="table">
+        <tr>
+            <th>Day</th>
+            <th>Time</th>
+            <th>Course</th>
+            <th></th>
+        </tr>
+        {% for lecture in lectures %}
+        <tr>
+            <td>{{ lecture.day_name }}</td>
+            <td>{{ lecture.start }} &ndash; {{ lecture.end }}</td>
+            <td>{{ lecture.title }}</td>
+            <td>
+                <form method="post"
+                      action="{{ url_for('admin.remove_lecture', room_id=room.id, lecture_id=lecture.id) }}"
+                      onsubmit="return confirm('Remove this lecture?');">
+                    <button type="submit" class="btn btn-inline btn-danger">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="empty">No lectures yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

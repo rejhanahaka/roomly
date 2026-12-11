@@ -12,7 +12,7 @@
         <nav>
             <a href="{{ url_for('main.index') }}">Rooms</a>
             {% if session.get('role') == 'admin' %}
-            <a href="{{ url_for('main.admin') }}">Admin</a>
+            <a href="{{ url_for('admin.dashboard') }}">Admin</a>
             {% endif %}
             {% if session.get('user_id') %}
             <span class="user">{{ session['user_name'] }}</span>

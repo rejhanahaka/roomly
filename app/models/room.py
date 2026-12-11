@@ -61,3 +61,82 @@ def get_bookings_between(room_id, start_date, end_date):
     cursor.close()
     conn.close()
     return bookings
+ROOM_TYPES = ["classroom", "lab", "meeting_hall"]
+
+
+def create_room(name, building, room_type, capacity):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO rooms (name, building, room_type, capacity) "
+        "VALUES (%s, %s, %s, %s)",
+        (name, building, room_type, capacity),
+    )
+    conn.commit()
+    new_id = cursor.lastrowid
+    cursor.close()
+    conn.close()
+    return new_id
+
+
+def update_room(room_id, name, building, room_type, capacity):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "UPDATE rooms SET name = %s, building = %s, room_type = %s, capacity = %s "
+        "WHERE id = %s",
+        (name, building, room_type, capacity, room_id),
+    )
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+
+def delete_room(room_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM rooms WHERE id = %s", (room_id,))
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+
+def get_room_lectures(room_id):
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute(
+        "SELECT id, day_of_week, start_time, end_time, title "
+        "FROM timetable_entries WHERE room_id = %s "
+        "ORDER BY day_of_week, start_time",
+        (room_id,),
+    )
+    lectures = cursor.fetchall()
+    cursor.close()
+    conn.close()
+    return lectures
+
+
+def add_lecture(room_id, day_of_week, start_time, end_time, title):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO timetable_entries "
+        "(room_id, day_of_week, start_time, end_time, title) "
+        "VALUES (%s, %s, %s, %s, %s)",
+        (room_id, day_of_week, start_time, end_time, title),
+    )
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+
+def delete_lecture(lecture_id, room_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "DELETE FROM timetable_entries WHERE id = %s AND room_id = %s",
+        (lecture_id, room_id),
+    )
+    conn.commit()
+    cursor.close()
+    conn.close()

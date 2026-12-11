@@ -2,7 +2,6 @@ from datetime import date, timedelta
 
 from flask import Blueprint, abort, render_template
 
-from app.controllers.auth import admin_required
 from app.models.room import (format_time, get_all_rooms,
                              get_bookings_between, get_lectures, get_room)
 
@@ -64,9 +63,3 @@ def room_detail(room_id):
     return render_template(
         "room.html", room=room, days=days, week_start=monday, week_end=friday
     )
-
-
-@main_bp.route("/admin")
-@admin_required
-def admin():
-    return render_template("admin.html")
