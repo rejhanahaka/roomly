@@ -114,3 +114,90 @@ h1 { margin-bottom: 4px; }
 }
 
 .btn:hover { background: #1d4ed8; }
+
+a.card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+a.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.week-title {
+    font-size: 1.1rem;
+    margin: 24px 0 12px;
+    color: #475569;
+}
+
+.week {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.day {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    min-height: 160px;
+}
+
+.day.today {
+    outline: 2px solid #2563eb;
+}
+
+.day-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.day-head span {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.slot {
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+}
+
+.slot.lecture { background: #dbeafe; border-left: 4px solid #2563eb; }
+.slot.booking { background: #dcfce7; border-left: 4px solid #16a34a; }
+
+.slot-time { font-size: 0.8rem; color: #475569; }
+.slot-title { font-weight: 600; }
+
+.empty { color: #94a3b8; font-size: 0.9rem; }
+
+.legend { margin-top: 18px; color: #475569; }
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin: 0 4px 0 14px;
+}
+
+.dot.lecture { background: #2563eb; }
+.dot.booking { background: #16a34a; }
+
+@media (max-width: 800px) {
+    .week { grid-template-columns: 1fr; }
+}

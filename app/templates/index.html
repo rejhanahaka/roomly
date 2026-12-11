@@ -2,18 +2,18 @@
 
 {% block content %}
 <h1>Campus rooms</h1>
-<p class="subtitle">All classrooms, labs and halls in one place.</p>
+<p class="subtitle">All classrooms, labs and halls in one place. Click a room to see its weekly timetable.</p>
 
 <div class="grid">
     {% for room in rooms %}
-    <div class="card">
+    <a class="card" href="{{ url_for('main.room_detail', room_id=room.id) }}">
         <h2>{{ room.name }}</h2>
         <p class="muted">{{ room.building }}</p>
         <div class="tags">
             <span class="tag">{{ room.room_type|replace('_', ' ') }}</span>
             <span class="tag">{{ room.capacity }} seats</span>
         </div>
-    </div>
+    </a>
     {% endfor %}
 </div>
 {% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ room.name }} - Roomly{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('main.index') }}">&larr; All rooms</a>
+
+<h1>{{ room.name }}</h1>
+<p class="subtitle">
+    {{ room.building }} &middot; {{ room.room_type|replace('_', ' ') }} &middot; {{ room.capacity }} seats
+</p>
+
+<h2 class="week-title">
+    Week of {{ week_start.strftime('%d %b') }} &ndash; {{ week_end.strftime('%d %b %Y') }}
+</h2>
+
+<div class="week">
+    {% for day in days %}
+    <div class="day {% if day.is_today %}today{% endif %}">
+        <div class="day-head">
+            <strong>{{ day.name }}</strong>
+            <span>{{ day.date.strftime('%d %b') }}</span>
+        </div>
+
+        {% for item in day['items'] %}
+        <div class="slot {{ item.kind }}">
+            <div class="slot-time">{{ item.start }} &ndash; {{ item.end }}</div>
+            <div class="slot-title">{{ item.title }}</div>
+        </div>
+        {% else %}
+        <p class="empty">Free all day</p>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+
+<p class="legend">
+    <span class="dot lecture"></span> Lecture
+    <span class="dot booking"></span> Booking
+</p>
+{% endblock %}
