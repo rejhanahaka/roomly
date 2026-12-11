@@ -249,3 +249,53 @@ a.card:hover {
 }
 
 .table th { background: #f1f5f9; }
+
+.filter-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.filter-form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #475569;
+}
+
+.filter-form input,
+.filter-form select {
+    padding: 9px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.filter-form input[type="number"] { width: 90px; }
+
+.reset-link {
+    color: #2563eb;
+    text-decoration: none;
+    padding-bottom: 10px;
+}
+
+.badge-free {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.free-note {
+    color: #475569;
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+}
+
+.result-info { color: #475569; margin: 16px 0; }

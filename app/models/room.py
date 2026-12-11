@@ -140,3 +140,49 @@ def delete_lecture(lecture_id, room_id):
     conn.commit()
     cursor.close()
     conn.close()
+
+def get_filtered_rooms(room_type, min_capacity):
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    query = (
+        "SELECT id, name, building, room_type, capacity "
+        "FROM rooms WHERE capacity >= %s"
+    )
+    params = [min_capacity]
+    if room_type:
+        query += " AND room_type = %s"
+        params.append(room_type)
+    query += " ORDER BY name"
+    cursor.execute(query, params)
+    rooms = cursor.fetchall()
+    cursor.close()
+    conn.close()
+    return rooms
+
+
+def get_lectures_on_day(day_of_week):
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute(
+        "SELECT room_id, start_time, end_time "
+        "FROM timetable_entries WHERE day_of_week = %s",
+        (day_of_week,),
+    )
+    lectures = cursor.fetchall()
+    cursor.close()
+    conn.close()
+    return lectures
+
+
+def get_bookings_on_date(booking_date):
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute(
+        "SELECT room_id, start_time, end_time "
+        "FROM bookings WHERE booking_date = %s AND status = 'active'",
+        (booking_date,),
+    )
+    bookings = cursor.fetchall()
+    cursor.close()
+    conn.close()
+    return bookings

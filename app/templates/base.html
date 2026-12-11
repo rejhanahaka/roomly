@@ -11,6 +11,7 @@
         <a class="brand" href="{{ url_for('main.index') }}">Roomly</a>
         <nav>
             <a href="{{ url_for('main.index') }}">Rooms</a>
+            <a href="{{ url_for('main.free_rooms') }}">Free rooms</a>
             {% if session.get('role') == 'admin' %}
             <a href="{{ url_for('admin.dashboard') }}">Admin</a>
             {% endif %}
