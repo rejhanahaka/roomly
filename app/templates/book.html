@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Book {{ room.name }} - Roomly{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('main.room_detail', room_id=room.id) }}">&larr; Back to {{ room.name }}</a>
+
+<h1>Book {{ room.name }}</h1>
+<p class="subtitle">
+    {{ room.building }} &middot; {{ room.room_type|replace('_', ' ') }} &middot; {{ room.capacity }} seats
+</p>
+
+<div class="panel">
+    <form method="post" class="filter-form">
+        <div>
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" value="{{ form.date }}" required>
+        </div>
+        <div>
+            <label for="start">From</label>
+            <input type="time" id="start" name="start" value="{{ form.start }}" required>
+        </div>
+        <div>
+            <label for="end">To</label>
+            <input type="time" id="end" name="end" value="{{ form.end }}" required>
+        </div>
+        <button type="submit" class="btn btn-inline">Book room</button>
+    </form>
+</div>
+
+{% if unavailable %}
+<h2 class="week-title">Free alternatives at that time</h2>
+<div class="grid">
+    {% for other in alternatives %}
+    <a class="card" href="{{ url_for('bookings.book_room', room_id=other.id, date=form.date, start=form.start, end=form.end) }}">
+        <span class="badge-free">Free</span>
+        <h2>{{ other.name }}</h2>
+        <p class="muted">{{ other.building }}</p>
+        <div class="tags">
+            <span class="tag">{{ other.room_type|replace('_', ' ') }}</span>
+            <span class="tag">{{ other.capacity }} seats</span>
+        </div>
+    </a>
+    {% else %}
+    <p class="empty">No other free rooms of this type at that time.</p>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

@@ -299,3 +299,9 @@ a.card:hover {
 }
 
 .result-info { color: #475569; margin: 16px 0; }
+
+.btn-link {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}

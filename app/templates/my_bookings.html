@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}My bookings - Roomly{% endblock %}
+
+{% block content %}
+<h1>My bookings</h1>
+<p class="subtitle">Your upcoming and past room bookings.</p>
+
+<div class="panel">
+    <h2>Upcoming</h2>
+    <table class="table">
+        <tr>
+            <th>Room</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th></th>
+        </tr>
+        {% for b in upcoming %}
+        <tr>
+            <td><a href="{{ url_for('main.room_detail', room_id=b.room_id) }}">{{ b.room_name }}</a></td>
+            <td>{{ b.date.strftime('%a %d %b %Y') }}</td>
+            <td>{{ b.start }} &ndash; {{ b.end }}</td>
+            <td>
+                <form method="post" action="{{ url_for('bookings.cancel', booking_id=b.id) }}"
+                      onsubmit="return confirm('Cancel this booking?');">
+                    <button type="submit" class="btn btn-inline btn-danger">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="empty">No upcoming bookings.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="panel">
+    <h2>Past and cancelled</h2>
+    <table class="table">
+        <tr>
+            <th>Room</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+        {% for b in past %}
+        <tr>
+            <td>{{ b.room_name }}</td>
+            <td>{{ b.date.strftime('%a %d %b %Y') }}</td>
+            <td>{{ b.start }} &ndash; {{ b.end }}</td>
+            <td>{{ 'Cancelled' if b.status == 'cancelled' else 'Done' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="empty">Nothing here yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

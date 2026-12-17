@@ -10,6 +10,12 @@
     {{ room.building }} &middot; {{ room.room_type|replace('_', ' ') }} &middot; {{ room.capacity }} seats
 </p>
 
+{% if session.get('user_id') %}
+<a class="btn btn-inline btn-link" href="{{ url_for('bookings.book_room', room_id=room.id) }}">Book this room</a>
+{% else %}
+<p class="muted">Log in to book this room.</p>
+{% endif %}
+
 <h2 class="week-title">
     Week of {{ week_start.strftime('%d %b') }} &ndash; {{ week_end.strftime('%d %b %Y') }}
 </h2>

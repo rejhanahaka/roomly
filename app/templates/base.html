@@ -12,6 +12,9 @@
         <nav>
             <a href="{{ url_for('main.index') }}">Rooms</a>
             <a href="{{ url_for('main.free_rooms') }}">Free rooms</a>
+            {% if session.get('user_id') %}
+            <a href="{{ url_for('bookings.my_bookings') }}">My bookings</a>
+            {% endif %}
             {% if session.get('role') == 'admin' %}
             <a href="{{ url_for('admin.dashboard') }}">Admin</a>
             {% endif %}

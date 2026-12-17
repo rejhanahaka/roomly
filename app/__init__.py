@@ -12,8 +12,10 @@ def create_app():
     from app.controllers.main import main_bp
     from app.controllers.auth import auth_bp
     from app.controllers.admin import admin_bp
+    from app.controllers.bookings import bookings_bp
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(admin_bp)
+    app.register_blueprint(bookings_bp)
 
     return app
